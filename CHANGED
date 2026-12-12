@@ -2,6 +2,18 @@
 # Generated from Git commits by scripts/generate_changed.py.
 # Keep this file ASCII-only and use lines no longer than 79 characters.
 
+- bugfix: 2026-12-12 52397ea fix(volvo): request energy:state:read scope in
+  Keycloak flow and surface Energy API errors [VolvoConnect]
+  Keycloak-Clients (vid-dc-) erhielten kein energy:state:read, wodurch
+  /energy/v2/vehicles/{vin}/state mit AUTHORIZATION_ERROR (403) scheiterte
+  und keine state_* Readings entstanden. Zusatzlich wurden Volvo-
+  Fehlerantworten ({code,message} ohne error-Key) in den State-/
+  Capabilities-/Energy-Callbacks als Nutzdaten geflattet (state_code/
+  state_message) und als Erfolg geloggt. Neuer Helper
+  VolvoConnect_ExtractApiError erkennt HTTP >= 400 und Volvo-Fehlerformat,
+  sanitisiert die Meldung und schreibt sie nach lastError.
+  Nach dem Update ist bei Keycloak-Devices ein 'set <name> reauth' notig,
+  damit ein Token mit dem neuen Scope erteilt wird.
 - documentation: 2026-11-14 f687dfe docs(volvo): FHEMWiki-Vorlage: Version
   1.1.2 in Infobox und Einleitung, fhem-cms-Hinweis mit Links [VolvoConnect]
 - documentation: 2026-11-14 1bbefd2 docs(volvo): link native CMS widget and
