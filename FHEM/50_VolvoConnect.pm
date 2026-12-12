@@ -3,7 +3,7 @@ package main;
 use strict;
 use warnings;
 
-our $VolvoConnect_VERSION = '1.1.2';
+our $VolvoConnect_VERSION = '1.1.3';
 use utf8;
 use HttpUtils;
 use JSON;
@@ -22,7 +22,7 @@ use Digest::SHA qw(sha256);
 #   1 = Neue Keycloak-basierte Volvo ID IAM
 #
 # Migration Stichtag: https://developer.volvocars.com/news/volvoid-migration/
-# Note: Keycloak scope handling - minimal openid scope for initial testing
+# Note: Beide Services benötigen identische Scopes (inkl. energy:state:read)
 # ============================================================================
 
 # PKCE-Verifier used for OAuth 2.0 authorization code flow with PKCE
@@ -1975,10 +1975,9 @@ sub VolvoConnect_CheckAuthAndFetch($) {
         push(@scopes, "location:read")
             if (VolvoConnect_ScopeEnabled($name, "scope_location"));
         
-        # Für Legacy Volvo ID Service: Füge energy:state:read hinzu (nur für Legacy nötig)
-        unless (VolvoConnect_IsKeycloakService($hash)) {
-            unshift(@scopes, "energy:state:read");
-        }
+        # energy:state:read wird für Legacy UND Keycloak benötigt, sonst liefert
+        # /energy/v2/vehicles/{vin}/state einen AUTHORIZATION_ERROR (HTTP 403).
+        unshift(@scopes, "energy:state:read");
         my $enc_scopes = urlEncode(join(" ", @scopes));
         my $enc_challenge    = urlEncode($code_challenge);
 
@@ -2233,6 +2232,36 @@ sub VolvoConnect_FetchVehicleData($$) {
     }
 }
 
+# Erkennt Fehlerantworten der Volvo-APIs: HTTP >= 400, {error:...} oder
+# Volvo-Fehlerformat {code/status, message} ohne {data}. Liefert eine
+# bereinigte Fehlermeldung oder undef bei gültigen Nutzdaten.
+sub VolvoConnect_ExtractApiError($$) {
+    my ($param, $decoded) = @_;
+    my $httpCode = $param->{code} // 0;
+    my $message;
+
+    if (ref($decoded) eq "HASH") {
+        if (exists($decoded->{error})) {
+            $message = ref($decoded->{error}) ? encode_json($decoded->{error}) : $decoded->{error};
+        } elsif (!exists($decoded->{data}) && exists($decoded->{message})
+                 && (exists($decoded->{code}) || exists($decoded->{status}))) {
+            my $apiCode = $decoded->{code} // $decoded->{status};
+            my $apiMsg  = ref($decoded->{message}) ? encode_json($decoded->{message}) : $decoded->{message};
+            $apiCode = "" if (ref($apiCode));
+            $message = ($apiCode ne "" ? "$apiCode: " : "") . $apiMsg;
+        }
+    }
+
+    $message = "HTTP-Fehler $httpCode"
+        if (!defined($message) && $httpCode =~ /^\d+$/ && $httpCode >= 400);
+    return undef if (!defined($message));
+
+    # Eingaben stammen von extern: Steuerzeichen entfernen, Länge begrenzen
+    $message =~ s/[\x00-\x1F\x7F]/ /g;
+    $message = substr($message, 0, 300) . "..." if (length($message) > 300);
+    return $message;
+}
+
 sub VolvoConnect_RecordApiError($$$$) {
     my ($hash, $endpoint, $code, $message) = @_;
     my $name = $hash->{NAME};
@@ -2268,8 +2297,9 @@ sub VolvoConnect_StateCallback($$$) {
         return;
     }
 
-    if (exists($decoded->{error})) {
-        VolvoConnect_RecordApiError($hash, "state", $param->{code}, $decoded->{error});
+    my $apiError = VolvoConnect_ExtractApiError($param, $decoded);
+    if (defined($apiError)) {
+        VolvoConnect_RecordApiError($hash, "state", $param->{code}, $apiError);
         return;
     }
 
@@ -2300,8 +2330,9 @@ sub VolvoConnect_CapabilitiesCallback($$$) {
         return;
     }
 
-    if (exists($decoded->{error})) {
-        VolvoConnect_RecordApiError($hash, "capabilities", $param->{code}, $decoded->{error});
+    my $apiError = VolvoConnect_ExtractApiError($param, $decoded);
+    if (defined($apiError)) {
+        VolvoConnect_RecordApiError($hash, "capabilities", $param->{code}, $apiError);
         return;
     }
 
@@ -2536,9 +2567,9 @@ sub VolvoConnect_EnergyCallback($$$) {
         return;
     }
 
-    if (exists($decoded->{error})) {
-        my $error = ref($decoded->{error}) ? encode_json($decoded->{error}) : $decoded->{error};
-        VolvoConnect_RecordApiError($hash, "energy", $param->{code}, $error);
+    my $apiError = VolvoConnect_ExtractApiError($param, $decoded);
+    if (defined($apiError)) {
+        VolvoConnect_RecordApiError($hash, "energy", $param->{code}, $apiError);
         VolvoConnect_Reschedule($hash, AttrVal($name, "interval", 300));
         return;
     }

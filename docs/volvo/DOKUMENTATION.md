@@ -508,6 +508,23 @@ In allen Fällen erneut `reauth` ausführen und den Login-Vorgang vollständig w
 - `get <name> summary` sowie `lastError` und `lastErrorCode` ansehen.
 - Bei Diagnose- und Standortdaten die langsameren Intervalle berücksichtigen.
 
+### `state_*`-Readings fehlen beim neuen Volvo-ID-Service (Keycloak, `vid-dc-`-Client)
+
+Bis Version 1.1.2 forderte das Modul beim neuen Keycloak-basierten Volvo-ID-Service
+(Attribut `keycloakService 1`, Client-IDs mit Präfix `vid-dc-`) den Berechtigungsumfang
+`energy:state:read` nicht an. Die Energy API (`/energy/v2/vehicles/{vin}/state`)
+antwortete dann mit `AUTHORIZATION_ERROR`, und statt der `state_*`-Readings
+(z. B. `state_batteryChargeLevel`, `state_chargingStatus`) erschienen die
+Pseudo-Readings `state_code` und `state_message`.
+
+Seit Version 1.1.3 wird der Scope auch im Keycloak-Flow angefordert und
+Fehlerantworten der Energy API landen in `lastError`. Nach dem Update:
+
+1. `set <name> reauth` ausführen und den Login-Vorgang vollständig wiederholen,
+   damit ein Token mit dem neuen Berechtigungsumfang erteilt wird.
+2. Alte Pseudo-Readings mit `deletereading <name> state_code` und
+   `deletereading <name> state_message` entfernen.
+
 ### Daten sind veraltet
 
 - Das Modul liefert bei mehreren Volvo-Endpunkten den zuletzt bekannten Fahrzeugwert.
