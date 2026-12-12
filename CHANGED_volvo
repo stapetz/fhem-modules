@@ -2,6 +2,11 @@
 # Generated from Git commits by scripts/generate_changed.py.
 # Keep this file ASCII-only and use lines no longer than 79 characters.
 
+- documentation: 2026-12-12 ce8418e docs(volvo): document Keycloak
+  energy:state:read fix and bump wiki version to 1.1.3
+  Fehlerbehebungsabschnitt: fehlende state_*-Readings beim Keycloak-Service
+  (vid-dc-Client) bis 1.1.2, Abhilfe ab 1.1.3 inkl. reauth und Entfernen der
+  Pseudo-Readings state_code/state_message.
 - bugfix: 2026-12-12 52397ea fix(volvo): request energy:state:read scope in
   Keycloak flow and surface Energy API errors
   Keycloak-Clients (vid-dc-) erhielten kein energy:state:read, wodurch
