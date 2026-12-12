@@ -3,7 +3,7 @@ package main;
 use strict;
 use warnings;
 
-our $VolvoConnect_VERSION = '1.1.3-dev';
+our $VolvoConnect_VERSION = '1.1.4-dev';
 use utf8;
 use HttpUtils;
 use JSON;
