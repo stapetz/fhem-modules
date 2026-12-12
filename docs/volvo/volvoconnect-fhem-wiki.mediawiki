@@ -373,6 +373,8 @@ Sicherungen können Zugangsdaten enthalten und müssen geschützt werden. Bei ei
 |-
 | Wenige oder fehlende Readings || <code>get Volvo1 scopes</code>, Fahrzeugunterstützung und Volvo-Freigabe prüfen; anschließend <code>set Volvo1 update</code>.
 |-
+| Keine <code>state_*</code>-Readings beim neuen Volvo-ID-Service (Keycloak, Client-ID <code>vid-dc-…</code>) || Modulversionen bis 1.1.2 forderten den Scope <code>energy:state:read</code> nicht an; die Energy API meldete <code>AUTHORIZATION_ERROR</code>. Auf Version 1.1.3 oder neuer aktualisieren, dann <code>set Volvo1 reauth</code> ausführen und die Anmeldung wiederholen. Alte Readings <code>state_code</code>/<code>state_message</code> mit <code>deletereading</code> entfernen.
+|-
 | Daten oder Standort wirken veraltet || Aktualität des Volvo-Backends und langsamere Intervalle beachten; kein Live-Ortungssystem.
 |-
 | Fahrzeugbefehl wirkt nicht || Scope, Autorisierung, Verfügbarkeit, Fahrzeugzustand und <code>command_state</code> prüfen.
