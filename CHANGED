@@ -2,6 +2,8 @@
 # Generated from Git commits by scripts/generate_changed.py.
 # Keep this file ASCII-only and use lines no longer than 79 characters.
 
+- change: 2026-12-15 d5bd443 Release GavazziEM24 1.0.3 [GavazziEM24]
+  Phasenfolge als Text statt numerisch formatieren.
 - change: 2026-12-15 865e975 Release SolaxModbus 1.0.3 [SolaxModbus]
   Wechselrichterstatus als Text statt numerisch formatieren.
 - change: 2026-12-12 52b3038 Release VolvoConnect 1.1.3 [VolvoConnect]
