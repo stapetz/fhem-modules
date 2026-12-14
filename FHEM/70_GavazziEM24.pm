@@ -10,7 +10,7 @@ package GavazziEM24;
 use strict;
 use warnings;
 
-our $VERSION = '1.0.2';
+our $VERSION = '1.0.3';
 use GPUtils qw(:all);
 
 BEGIN {
@@ -53,7 +53,7 @@ our %GavazziEM24_parseInfo = (
     'i51' => { reading => 'powerFactorL2', type => 'signed short', expr => '$val / 1000', format => '%.3f', poll => 1 },
     'i52' => { reading => 'powerFactorL3', type => 'signed short', expr => '$val / 1000', format => '%.3f', poll => 1 },
     'i53' => { reading => 'powerFactorTotal', type => 'signed short', expr => '$val / 1000', format => '%.3f', poll => 1 },
-    'i54' => { reading => 'phaseSequence', type => 'signed short', map => '-1:L1-L3-L2, 0:L1-L2-L3', poll => 1 },
+    'i54' => { reading => 'phaseSequence', type => 'signed short', map => '-1:L1-L3-L2, 0:L1-L2-L3', format => '%s', poll => 1 },
     'i55' => { reading => 'frequency', type => 'signed short', expr => '$val / 10', format => '%.1f Hz', poll => 1 },
     'i56' => { reading => 'demandActivePowerMax', type => 'signed long', revRegs => 1, expr => '$val / 10', format => '%.1f W', poll => 1 },
     'i58' => { reading => 'demandApparentPowerMax', type => 'signed long', revRegs => 1, expr => '$val / 10', format => '%.1f VA', poll => 1 },
