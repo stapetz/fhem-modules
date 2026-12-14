@@ -2,6 +2,7 @@
 # Generated from Git commits by scripts/generate_changed.py.
 # Keep this file ASCII-only and use lines no longer than 79 characters.
 
+- bugfix: 2026-12-15 24c1578 fix(gavazzi): preserve mapped phase sequence text
 - change: 2026-10-30 ffde6b2 Entwicklung GavazziEM24 1.0.3-dev
 - bugfix: 2026-10-30 d30def4 fix(dashboards): align status indicators and
   dialog layout
