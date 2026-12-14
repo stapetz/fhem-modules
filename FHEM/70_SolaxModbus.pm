@@ -118,7 +118,7 @@ package SolaxModbus;
 use strict;
 use warnings;
 
-our $VERSION = '1.0.2';
+our $VERSION = '1.0.3';
 use GPUtils qw(:all);
 
 BEGIN {
@@ -171,6 +171,7 @@ our %SolaxModbus_parseInfo = (
     'i00008' => { reading => 'inverterTemperature', type => 'signed short',
                   format => '%.0f °C', poll => 1 },
     'i00009' => { reading => 'inverterStatus',      type => 'unsigned short',
+                  format => '%s',
                   map  => '0:Wartet, 1:Prueft-Netz, 2:Normal, 3:Fault, '
                         . '4:Permanenter-Fehler, 5:Update, 6:Netzausfall-Wartet, '
                         . '7:Netzausfall-Betrieb, 8:Selbsttest, 9:Standby-Idle, 10:Standby',
