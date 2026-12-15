@@ -1,0 +1,8 @@
+# SolaxDirect change history
+# Generated from Git commits by scripts/generate_changed.py.
+# Keep this file ASCII-only and use lines no longer than 79 characters.
+
+- feature: 2026-12-15 5195996 feat(solaxdirect): add validated local inverter
+  module
+  Document compatibility notes for existing devices and add focused regression
+    coverage.

@@ -2,6 +2,10 @@
 # Generated from Git commits by scripts/generate_changed.py.
 # Keep this file ASCII-only and use lines no longer than 79 characters.
 
+- feature: 2026-12-15 5195996 feat(solaxdirect): add validated local inverter
+  module
+  Document compatibility notes for existing devices and add focused regression
+    coverage.
 - change: 2026-12-15 0fd9f2a Entwicklung SolaxModbus 1.0.4-dev
 - bugfix: 2026-12-15 2277444 fix(solax): preserve mapped inverter status text
 - change: 2026-10-30 031c8e8 Entwicklung SolaxModbus 1.0.3-dev
