@@ -1,0 +1,8 @@
+# SolaxDirect change history
+# Generated from Git commits by scripts/generate_changed.py.
+# Keep this file ASCII-only and use lines no longer than 79 characters.
+
+- change: 2026-12-15 d0bbd58 Release SolaxDirect 1.0.1
+  Add SolaxDirect for local SolaX inverter readings.
+  Use non-blocking HTTP requests and validate device data.
+  Document compatibility considerations for existing devices.

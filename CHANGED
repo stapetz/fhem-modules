@@ -2,6 +2,12 @@
 # Generated from Git commits by scripts/generate_changed.py.
 # Keep this file ASCII-only and use lines no longer than 79 characters.
 
+- change: 2026-12-15 d0bbd58 Release SolaxDirect 1.0.1 [SolaxDirect]
+  Add SolaxDirect for local SolaX inverter readings.
+  Use non-blocking HTTP requests and validate device data.
+  Document compatibility considerations for existing devices.
+- change: 2026-12-15 70975d5 chore(solaxdirect): register module on main
+  [SolaxModbus]
 - change: 2026-12-15 d5bd443 Release GavazziEM24 1.0.3 [GavazziEM24]
   Phasenfolge als Text statt numerisch formatieren.
 - change: 2026-12-15 865e975 Release SolaxModbus 1.0.3 [SolaxModbus]
