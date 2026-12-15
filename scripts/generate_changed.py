@@ -18,6 +18,7 @@ MODULES = {
     ),
     "gavazzi": ("GavazziEM24", ["FHEM/70_GavazziEM24.pm", "docs/gavazzi"]),
     "solax": ("SolaxModbus", ["FHEM/70_SolaxModbus.pm", "docs/solax"]),
+    "solaxdirect": ("SolaxDirect", ["FHEM/74_SolaxDirect.pm", "docs/solaxdirect"]),
     "dashboardhub": (
         "DashboardHub",
         ["FHEM/50_DashboardHub.pm", "docs/dashboardhub"],

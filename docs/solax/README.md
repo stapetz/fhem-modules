@@ -36,3 +36,6 @@ Danach ein FHEM-Update ausführen. Die ausführliche Einrichtung steht in der
 ## Modul
 
 Die Moduldatei ist [`FHEM/70_SolaxModbus.pm`](../../FHEM/70_SolaxModbus.pm).
+
+Für Wechselrichter mit lokaler Webschnittstelle gibt es zusätzlich
+[SolaxDirect](../solaxdirect/README.md), das ohne Modbus direkt per HTTP liest.

@@ -10,6 +10,7 @@ Dieses Repository enthält FHEM-Module und die zugehörigen Controls-Dateien.
 | TemperatureCollector | [`FHEM/50_TemperatureCollector.pm`](FHEM/50_TemperatureCollector.pm) | [`docs/temperaturecollector/README.md`](docs/temperaturecollector/README.md) | [`controls_temperaturecollector.txt`](controls_temperaturecollector.txt) |
 | GavazziEM24 | [`FHEM/70_GavazziEM24.pm`](FHEM/70_GavazziEM24.pm) | [`docs/gavazzi/README.md`](docs/gavazzi/README.md) | [`controls_gavazzi.txt`](controls_gavazzi.txt) |
 | SolaxModbus | [`FHEM/70_SolaxModbus.pm`](FHEM/70_SolaxModbus.pm) | [`docs/solax/README.md`](docs/solax/README.md) | [`controls_solax.txt`](controls_solax.txt) |
+| SolaxDirect | [`FHEM/74_SolaxDirect.pm`](FHEM/74_SolaxDirect.pm) | [`docs/solaxdirect/README.md`](docs/solaxdirect/README.md) | [`controls_solaxdirect.txt`](controls_solaxdirect.txt) |
 | DashboardHub (Meta-Modul für alle Dashboards) | [`FHEM/50_DashboardHub.pm`](FHEM/50_DashboardHub.pm) | [`docs/dashboardhub/README.md`](docs/dashboardhub/README.md) | [`controls_dashboardhub.txt`](controls_dashboardhub.txt) |
 | ThermostatDashboard | [`FHEM/50_ThermostatDashboard.pm`](FHEM/50_ThermostatDashboard.pm) | [`docs/thermostatdashboard/README.md`](docs/thermostatdashboard/README.md) | [`controls_thermostatdashboard.txt`](controls_thermostatdashboard.txt) |
 
@@ -21,7 +22,8 @@ Reihenfolge sind im Bearbeitungsmodus änderbar.
 Die Controls-Dateien werden durch GitHub Actions erzeugt und enthalten jeweils nur
 das zugehörige Modul sowie dessen Änderungsprotokoll: [`CHANGED_volvo`](CHANGED_volvo),
 [`CHANGED_temperaturecollector`](CHANGED_temperaturecollector),
-[`CHANGED_gavazzi`](CHANGED_gavazzi), [`CHANGED_solax`](CHANGED_solax) und
+[`CHANGED_gavazzi`](CHANGED_gavazzi), [`CHANGED_solax`](CHANGED_solax),
+[`CHANGED_solaxdirect`](CHANGED_solaxdirect) und
 [`CHANGED_dashboardhub`](CHANGED_dashboardhub),
 [`CHANGED_thermostatdashboard`](CHANGED_thermostatdashboard).
 Zusätzlich enthält [`controls_all.txt`](controls_all.txt) alle Module des Repositories
@@ -93,6 +95,13 @@ update add https://raw.githubusercontent.com/stapetz/fhem-modules/main/controls_
 update all https://raw.githubusercontent.com/stapetz/fhem-modules/main/controls_solax.txt
 ```
 
+**SolaxDirect**
+
+```text
+update add https://raw.githubusercontent.com/stapetz/fhem-modules/main/controls_solaxdirect.txt
+update all https://raw.githubusercontent.com/stapetz/fhem-modules/main/controls_solaxdirect.txt
+```
+
 **DashboardHub**
 
 ```text
@@ -115,6 +124,7 @@ Die ausführlichen Anleitungen stehen in den jeweiligen Dokumentationsordnern:
 - [TemperatureCollector-Dokumentation](docs/temperaturecollector/DOKUMENTATION.md)
 - [Gavazzi-Dokumentation](docs/gavazzi/DOKUMENTATION.md)
 - [SolaX-Dokumentation](docs/solax/DOKUMENTATION.md)
+- [SolaX-Direct-Dokumentation](docs/solaxdirect/DOKUMENTATION.md)
 - [DashboardHub-Dokumentation](docs/dashboardhub/DOKUMENTATION.md)
 - [ThermostatDashboard-Dokumentation](docs/thermostatdashboard/DOKUMENTATION.md)
 
