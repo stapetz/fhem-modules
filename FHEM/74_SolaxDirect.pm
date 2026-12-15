@@ -7,7 +7,7 @@ use HttpUtils;
 use Scalar::Util qw(refaddr);
 
 our (%attr, %defs, $readingFnAttributes);
-our $SolaxDirect_VERSION = '1.0.1-dev';
+our $SolaxDirect_VERSION = '1.0.2-dev';
 
 my $SOLAX_DIRECT_DEFAULT_HOST = '11.11.11.1';
 my $SOLAX_DIRECT_DEFAULT_PORT = 80;
