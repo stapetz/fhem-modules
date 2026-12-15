@@ -48,6 +48,10 @@ jobs:
                   "primary": "FHEM/70_SolaxModbus.pm",
                   "files": []
               },
+              "controls_solaxdirect.txt": {
+                  "primary": "FHEM/74_SolaxDirect.pm",
+                  "files": []
+              },
               "controls_dashboardhub.txt": {
                   "primary": "FHEM/50_DashboardHub.pm",
                   "files": []
